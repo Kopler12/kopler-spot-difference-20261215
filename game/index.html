@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="lantern-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p class="subtitle">SPOT THE DIFFERENCE</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat level-stat"><label>LEVEL</label><strong id="levelLabel">1 · Night Market</strong></div>
+      <div class="stat counter-stat"><label>FOUND</label><strong id="counter">0 of 7 found</strong><span id="remaining">7 remaining</span></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong><span id="combo"></span></div>
+      <div class="stat timer-stat"><label>TIME</label><strong id="timer">2:00</strong>
+        <div class="timebar"><div id="timeFill"></div></div>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="hintBtn" type="button">💡 Hint <span id="hintCount">×3</span></button>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="panel-wrap">
+      <div class="panel-tag tag-left">◀ ORIGINAL</div>
+      <canvas id="leftCanvas" width="560" height="420" aria-label="Original picture"></canvas>
+    </section>
+    <div class="vs-badge" aria-hidden="true">≠</div>
+    <section class="panel-wrap">
+      <div class="panel-tag tag-right">TWIN ▶</div>
+      <canvas id="rightCanvas" width="560" height="420" aria-label="Twin picture with differences"></canvas>
+    </section>
+
+    <div id="overlay" class="hidden">
+      <div class="overlay-card">
+        <div id="overlayStars" class="stars"></div>
+        <h2 id="overlayTitle">Level complete!</h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Next level →</button>
+      </div>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </main>
+
+  <div id="foundLog" aria-live="polite"></div>
+
+  <footer id="help">
+    <span>👆 Click a difference on <b>either</b> picture to mark it</span>
+    <span class="dot">•</span><span>Wrong click: <b>−5 seconds</b></span>
+    <span class="dot">•</span><span><kbd>H</kbd> hint</span>
+    <span class="dot">•</span><span><kbd>P</kbd> pause</span>
+    <span class="dot">•</span><span><kbd>R</kbd> restart</span>
+    <span id="progressDots"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
